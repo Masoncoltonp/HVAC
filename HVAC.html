@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaxHVAC</title>
+  <style>
+    :root { --navy:#182a4a; --blue:#263f79; --red:#cf2029; --ink:#202a3a; --muted:#697184; --pale:#eef3fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:Arial, Helvetica, sans-serif; background:#fff; }
+    a { color:inherit; text-decoration:none; }
+    .topbar { height:78px; display:flex; align-items:center; justify-content:space-between; padding:0 max(24px, calc((100% - 980px)/2)); background:#fff; }
+    .brand { display:flex; align-items:center; gap:8px; color:#17304f; font-weight:800; font-size:20px; }
+    .fan { width:32px; height:32px; border:3px solid #2879be; border-radius:50%; position:relative; }
+    .fan:before,.fan:after { content:""; position:absolute; width:18px; height:8px; border:3px solid #2879be; border-radius:100% 10%; top:9px; left:4px; transform:rotate(35deg); }
+    .fan:after { transform:rotate(155deg); }
+    .trust { display:flex; align-items:center; gap:15px; font-size:11px; }
+    .trustpilot { color:#00a45a; font-weight:700; }
+    .stars { color:#00a45a; letter-spacing:-2px; }
+    .button { border:0; border-radius:5px; padding:11px 18px; font-weight:800; font-size:11px; color:#fff; background:var(--blue); cursor:pointer; }
+    .button.red { background:var(--red); }
+    .hero { min-height:410px; background:linear-gradient(rgba(13,24,47,.76),rgba(13,24,47,.76)), repeating-linear-gradient(120deg,#1d304f 0 18px,#263c60 19px 36px); color:#fff; }
+    .hero-inner { max-width:980px; min-height:410px; margin:auto; display:grid; grid-template-columns:1.15fr .85fr; gap:70px; align-items:center; padding:38px 24px; }
+    h1 { margin:0 0 16px; font-size:30px; line-height:1.08; }
+    .hero-copy p { max-width:520px; color:#d8deea; line-height:1.45; font-size:14px; }
+    .hero-actions { display:flex; gap:10px; margin-top:18px; }
+    .hero-actions .button { padding:13px 18px; }
+    .ratings { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:24px; }
+    .rating { background:#fff; color:var(--ink); border-radius:6px; padding:14px 17px; min-height:105px; }
+    .rating strong { display:block; font-size:21px; margin:6px 0; }
+    .google { color:#4285f4; font-size:18px; }
+    .fb { color:#1877f2; font-weight:800; font-size:22px; }
+    .rating .stars { color:#f6b21a; letter-spacing:0; }
+    .estimate { background:#fff; color:var(--ink); border-radius:6px; padding:20px 18px 18px; box-shadow:0 12px 30px #0004; }
+    .estimate h2 { text-align:center; font-size:15px; margin:0 0 15px; }
+    .estimate input,.estimate textarea,.estimate select { width:100%; margin:5px 0; border:1px solid #dce2eb; border-radius:7px; padding:11px; font:inherit; font-size:12px; background:#fff; }
+    .estimate textarea { height:70px; resize:vertical; }
+    .estimate .button { width:100%; height:38px; margin-top:8px; }
+    .services { max-width:980px; margin:auto; padding:48px 24px 60px; text-align:center; }
+    .services h2 { font-size:23px; margin:0 0 28px; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; text-align:left; }
+    .card { border:1px solid #edf0f5; border-radius:7px; padding:20px 18px; min-height:220px; box-shadow:0 3px 10px #00000012; }
+    .badge { width:48px; height:48px; border:3px solid #d44b55; outline:2px dotted #d44b55; outline-offset:2px; border-radius:50%; display:grid; place-items:center; color:#fff; background:#243968; font-size:21px; margin-bottom:22px; }
+    .card h3 { font-size:14px; margin:0 0 12px; }
+    .card p { color:#697184; font-size:12px; line-height:1.5; }
+    #status { min-height:18px; text-align:center; font-size:12px; margin-top:8px; color:#276b38; }
+    :focus-visible { outline:3px solid #f2bd33; outline-offset:2px; }
+    @media (max-width:780px) {
+      .topbar { height:auto; padding:14px 20px; } .trust .trustpilot { display:none; }
+      .hero-inner { grid-template-columns:1fr; gap:25px; } .hero { background:#18284a; }
+      .service-grid { grid-template-columns:1fr; } .ratings { max-width:420px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="fan" aria-hidden="true"></span>MaxHVAC</a>
+    <div class="trust"><span class="trustpilot">★ Trustpilot</span><span class="stars">★★★★★</span><a class="button" href="#estimate">▣ &nbsp; Book Online</a><a class="button red" href="tel:8775556666">☎ &nbsp; (877) 555-6666</a></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>HVAC &amp; Air Conditioning<br>Experts in New York</h1>
+          <p>Over 15 years of trusted service delivering professional AC installation, system repairs, heating solutions, and complete HVAC replacements.</p>
+          <p>Schedule your visit today!</p>
+          <div class="hero-actions"><a class="button red" href="#estimate">▣ &nbsp; Book Online</a><a class="button red" href="tel:8775556666">☎ &nbsp; (877) 555-6666</a></div>
+          <div class="ratings">
+            <div class="rating"><span class="google">Google</span><strong>4.9</strong><span class="stars">★★★★★</span><br><small>740+ Reviews</small></div>
+            <div class="rating"><span class="fb">f</span><strong>4.8</strong><span class="stars">★★★★★</span><br><small>240+ Reviews</small></div>
+          </div>
+        </div>
+        <form class="estimate" id="estimate">
+          <h2>Get Your Free Estimate</h2>
+          <label><span class="sr-only">Name</span><input name="name" required maxlength="120" placeholder="Name"></label>
+          <label><span class="sr-only">Phone Number</span><input name="phone" required maxlength="40" placeholder="Phone Number"></label>
+          <label><span class="sr-only">Email</span><input name="email" required type="email" maxlength="160" placeholder="Email"></label>
+          <label><span class="sr-only">Service Required</span><select name="service"><option value="">Service Required</option><option>AC Repair</option><option>Heating Repair</option><option>Installation & Replacement</option><option>Maintenance</option></select></label>
+          <label><span class="sr-only">Message</span><textarea name="message" maxlength="2000" placeholder="Message"></textarea></label>
+          <button class="button red" type="submit">FREE ESTIMATE</button>
+          <div id="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+    <section class="services">
+      <h2>HVAC Services We Offer:</h2>
+      <div class="service-grid">
+        <article class="card"><div class="badge" aria-hidden="true">✦</div><h3>HVAC Repair &amp; Emergency Service</h3><p>Fast, reliable repairs when you need them most. From regular fixes to urgent cooling issues, we restore comfort quickly and efficiently.</p></article>
+        <article class="card"><div class="badge" aria-hidden="true">♨</div><h3>AC &amp; Heating Installation &amp; Replacement</h3><p>Professional system installation and full replacements designed for long-term comfort, efficiency, reliability, and indoor comfort.</p></article>
+        <article class="card"><div class="badge" aria-hidden="true">♧</div><h3>Preventive HVAC Maintenance &amp; Tune-Ups</h3><p>Routine inspections and seasonal tune-ups that help lower energy costs, extend equipment lifespan, and prevent costly breakdowns.</p></article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector('#estimate');
+    const status = document.querySelector('#status');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      status.textContent = 'Submitting...';
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        const response = await fetch('/api/estimate', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(data) });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to submit.');
+        status.textContent = 'Thank you — your estimate request has been saved.';
+        form.reset();
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>
